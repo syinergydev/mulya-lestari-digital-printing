@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Ganti menjadi Allow setelah disetujui owner, lalu tambahkan alamat sitemap.

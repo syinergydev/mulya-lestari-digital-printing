@@ -1,0 +1,22 @@
+const v=i=>$('#'+i).value,rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+function est(){const p=v('ep'),q=Math.max(1,Math.floor(+v('eq'))),m=v('eu')=='m'?1:.01,area=['Banner','Spanduk','Stiker'].includes(p),L=v('el')*m*v('ew')*m*q,h=CFG.harga[p],info=area?`Luas total ${L.toFixed(2)} m²`:`${q} pcs`;
+$('#er').textContent=`${info}. ${h==null?'Hubungi admin untuk harga':rp(h*(area?L:q))}`;$('#ewa').href=wa(`Minta penawaran ${p}, ${v('el')} x ${v('ew')} ${v('eu')}, jumlah ${q}, bahan ${v('eb')||'-'}, finishing ${v('ef')||'-'}.`)}
+function huruf(){const t=v('ht'),h=CFG.harga['Huruf timbul (per cm tinggi per huruf)'],e=$('#hp');e.textContent=t;e.style.color=v('hc');e.style.textShadow=v('hl')=='Tanpa lampu'?'2px 2px 0 #666,4px 4px 0 #444':`0 0 18px ${v('hc')},0 0 4px #fff`;
+$('#hr').textContent=h==null?'Hubungi admin untuk harga':'Estimasi sementara '+rp(h*v('hh')*t.replace(/\s/g,'').length);$('#hwa').href=wa(`Huruf timbul "${t}", tinggi ${v('hh')} cm, ${v('hb')}, ${v('hl')}, warna ${v('hc')}.`)}
+for(const [id,f] of [['est',est],['huruf',huruf]]){$('#'+id).oninput=f;f()}
+const load=(i,cb)=>$(i).onchange=e=>{const f=e.target.files[0];if(!f)return;const g=new Image;g.onload=()=>cb(g);g.src=URL.createObjectURL(f)};
+let pic,des;const MM=8;
+function foto(){const c=$('#fc'),x=c.getContext('2d'),[W,H]={A4:[210,297],'4R':[102,152],'A3+':[329,483]}[v('fk')],[w,h]={'2x3':[21,28],'3x4':[28,38],'4x6':[38,56]}[v('fs')],g=3,cols=Math.floor((W-g)/(w+g)),max=cols*Math.floor((H-g)/(h+g)),n=Math.min(max,Math.max(1,+v('fn')|0));
+c.width=W*MM;c.height=H*MM;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);$('#fi').textContent=`${n} foto (maks. ${max} per lembar)`;
+for(let i=0;i<n;i++){const X=(g+i%cols*(w+g))*MM,Y=(g+Math.floor(i/cols)*(h+g))*MM;if(pic){const s=Math.min(pic.width/w,pic.height/h)/v('fz'),sw=w*s,sh=h*s;x.drawImage(pic,(pic.width-sw)*v('fx'),(pic.height-sh)*v('fy'),sw,sh,X,Y,w*MM,h*MM)}x.strokeStyle='#999';x.strokeRect(X,Y,w*MM,h*MM)}}
+$('#foto').oninput=foto;load('#ff',g=>{pic=g;foto()});foto();
+$('#fd').onclick=()=>{const a=document.createElement('a');a.download='layout-foto.png';a.href=$('#fc').toDataURL();a.click()};
+function print(urls,size){const w=open('');if(!w)return alert('Izinkan pop-up untuk mencetak.');w.document.write(`<style>@page{margin:0;${size}}body{margin:0}img{width:100%;display:block;break-after:page}</style>${urls.map(u=>`<img src="${u}">`).join('')}`);w.document.close();Promise.all([...w.document.images].map(i=>i.decode().catch(()=>{}))).then(()=>w.print())}
+$('#fp').onclick=()=>print([$('#fc').toDataURL()],`size:${{A4:'210mm 297mm','4R':'102mm 152mm','A3+':'329mm 483mm'}[v('fk')]}`);
+function num(n){const c=$('#nc'),x=c.getContext('2d');c.width=des?des.width:1000;c.height=des?des.height:500;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);if(des)x.drawImage(des,0,0);x.fillStyle='#111';x.font=`bold ${c.width*v('nz')/100}px Arial`;x.textBaseline='top';x.fillText(v('np')+String(n).padStart(+v('nd'),'0')+v('ns'),c.width*v('nx')/100,c.height*v('ny')/100);return c}
+const first=()=>Math.max(0,+v('na')|0);$('#num').oninput=()=>num(first());load('#nf',g=>{des=g;num(first())});num(first());
+$('#ng').onclick=()=>{if(!des)return alert('Pilih desain dulu.');const q=Math.min(500,Math.max(1,+v('nq')|0));print([...Array(q)].map((_,i)=>num(first()+i).toDataURL('image/jpeg',.92)),'');num(first())};
+const redo={est,huruf,foto,num:()=>num(first())};
+$$('.tool').forEach(t=>{t.dataset.v='in';t.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>t.dataset.v=b.dataset.v);t.querySelector('.full').onclick=()=>{const o=t.querySelector('.out');o.classList.toggle('max');o.querySelector('.full').textContent=o.classList.contains('max')?'Tutup':'Layar penuh'};
+t.querySelector('.rs').onclick=()=>{t.querySelectorAll('input').forEach(e=>e.value=e.type=='file'?'':e.defaultValue||(e.type=='range'?50:''));t.querySelectorAll('select').forEach(e=>e.selectedIndex=0);if(t.id=='foto'){pic=null;$('#fz').value=1;$('#fx').value=$('#fy').value=.5}if(t.id=='num'){des=null;$('#nx').value=75;$('#ny').value=10;$('#nz').value=4}redo[t.id]()}});
+const pick=e=>{const x=location.hash.slice(1),h=['est','huruf','foto','num'].includes(x)?x:'est';$$('.tool').forEach(t=>t.hidden=t.id!=h);$$('.hub a').forEach(a=>a.classList.toggle('on',a.hash=='#'+h));const t=document.getElementById(h);if(e&&t)t.scrollIntoView()};addEventListener('hashchange',pick);pick();
