@@ -32,3 +32,4 @@ footer{padding:48px max(20px,calc((100% - 1200px)/2)) 20px}.ft{grid-template-col
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .ph:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#100a0aee,#100a0a99 60%,#100a0a44)}.ph .ht{z-index:1;background:none}
 @media(max-width:600px){#est .vt,#huruf .vt,#est .full,#huruf .full{display:none}#est .tx,#huruf .tx,#est .out,#huruf .out{display:block!important}}
+@media(max-width:600px){#est .vt,#huruf .vt,#est .full,#huruf .full{display:none}#est .tx,#huruf .tx,#est .out,#huruf .out{display:block!important}}
